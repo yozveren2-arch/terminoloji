@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Latince Anatomik Terimler Oyunu — iOS Fix</title>
+
+  <!-- Font (safe for iOS) -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #007BFF;
+      --bg: #f4f4f4;
+      --card: #fff;
+      --text: #333;
+      --muted: #ddd;
+    }
+    html, body {
+      height: 100%;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      background-color: var(--bg);
+      text-align: center;
+      padding: 20px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      -webkit-text-size-adjust: 100%;
+      -webkit-tap-highlight-color: rgba(0,0,0,0);
+    }
+    .container {
+      width: 90%;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+      background-color: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.08);
+    }
+    .header-title {
+      font-family: 'Pacifico', cursive;
+      font-size: 36px;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    h2 {
+      margin-top: 0;
+      margin-bottom: 4px;
+    }
+    p.note {
+      margin-top: 6px;
+      color: #666;
+      font-size: 14px;
+    }
+    .controls {
+      margin: 18px 0 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+    button.button {
+      padding: 10px 16px;
+      font-size: 16px;
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      touch-action: manipulation;
+    }
+    button.button:active { transform: translateY(1px); }
+    button.button:hover { filter: brightness(0.96); }
+    #terms-list {
+      margin-top: 10px;
+      text-align: left;
+    }
+    .term {
+      font-size: 18px;
+      margin: 0;
+      cursor: pointer;
+      color: var(--text);
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--muted);
+      transition: background-color 0.2s ease;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .term:active {
+      background-color: #f0f8ff;
+    }
+    .latince { display: inline; }
+    .meaning { display: none; }
+    .footer {
+      margin-top: 18px;
+      font-size: 12px;
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 class="header-title">Yiğit Özveren</h1>
+    <h2>Latince Anatomik Terimler Oyunu</h2>
+    <p>Bir terimin anlamını görmek için üzerine dokun.</p>
+    <p class="note">Not: iOS uyumlu hale getirildi. "Hepsini Türkçe yap" düğmesi artık tek tıkla çalışır.</p>
+
+    <div class="controls">
+      <button id="btn-toggle-all" class="button" type="button" aria-pressed="false">Tüm Türkçeleri Göster</button>
+      <button id="btn-shuffle" class="button" type="button">Kelimeleri Karıştır</button>
+    </div>
+
+    <div id="terms-list">
+      <!-- TERMS START -->
+      <div class="term"><span class="latince">Abdomen: </span><span class="meaning">Karın</span></div>
+      <div class="term"><span class="latince">Aditus: </span><span class="meaning">Geçit, darlık, ağız</span></div>
+      <div class="term"><span class="latince">Ala: </span><span class="meaning">Kanat</span></div>
+      <div class="term"><span class="latince">Alveolus: </span><span class="meaning">Küçük çukur, küçük boşluk</span></div>
+      <div class="term"><span class="latince">Ampulla: </span><span class="meaning">Bir borunun genişlemiş kısmı</span></div>
+      <div class="term"><span class="latince">Angulus: </span><span class="meaning">Açı, köşe</span></div>
+      <div class="term"><span class="latince">Antrum: </span><span class="meaning">Mağara, mağara şeklinde boşluk</span></div>
+      <div class="term"><span class="latince">Apertura: </span><span class="meaning">Delik</span></div>
+      <div class="term"><span class="latince">Apex: </span><span class="meaning">Tepe, uç, zirve</span></div>
+      <div class="term"><span class="latince">Appendix: </span><span class="meaning">İlave, ek, bir şeye eklenmiş olan</span></div>
+      <div class="term"><span class="latince">Arcus: </span><span class="meaning">Kavis, yay, kemer</span></div>
+      <div class="term"><span class="latince">Area: </span><span class="meaning">Alan, saha</span></div>
+      <div class="term"><span class="latince">Arteria: </span><span class="meaning">Atardamar, Arter</span></div>
+      <div class="term"><span class="latince">Articulatio: </span><span class="meaning">Eklem, mafsal</span></div>
+      <div class="term"><span class="latince">Axis: </span><span class="meaning">Eksen, ikinci boyun omuru</span></div>
+      <div class="term"><span class="latince">Basis: </span><span class="meaning">Taban, kaide, temel</span></div>
+      <div class="term"><span class="latince">Brachium: </span><span class="meaning">Kol</span></div>
+      <div class="term"><span class="latince">Canalis: </span><span class="meaning">Kanal, boru şeklinde geçit</span></div>
+      <div class="term"><span class="latince">Canaliculus: </span><span class="meaning">Küçük kanal, kanalcık</span></div>
+      <div class="term"><span class="latince">Caput: </span><span class="meaning">Baş</span></div>
+      <div class="term"><span class="latince">Capitulum: </span><span class="meaning">Başçık</span></div>
+      <div class="term"><span class="latince">Capsula: </span><span class="meaning">Kapsül, muhafaza</span></div>
+      <div class="term"><span class="latince">Cartilago: </span><span class="meaning">Kıkırdak</span></div>
+      <div class="term"><span class="latince">Cauda: </span><span class="meaning">Kuyruk</span></div>
+      <div class="term"><span class="latince">Cavum: </span><span class="meaning">Boşluk, boş yer</span></div>
+      <div class="term"><span class="latince">Cellula: </span><span class="meaning">Hücre, küçük oda</span></div>
+      <div class="term"><span class="latince">Centrum: </span><span class="meaning">Merkez</span></div>
+      <div class="term"><span class="latince">Cervix: </span><span class="meaning">Boyun</span></div>
+      <div class="term"><span class="latince">Collum: </span><span class="meaning">Boyun</span></div>
+      <div class="term"><span class="latince">Circulus: </span><span class="meaning">Daire, çember, halka</span></div>
+      <div class="term"><span class="latince">Circumflexus: </span><span class="meaning">Bir şeyin etrafını dönen</span></div>
+      <div class="term"><span class="latince">Collateralis: </span><span class="meaning">Yan tarafta bulunan</span></div>
+      <div class="term"><span class="latince">Columna: </span><span class="meaning">Sütun, kolon, direk</span></div>
+      <div class="term"><span class="latince">Commissura: </span><span class="meaning">Birleşme yeri, birleşek</span></div>
+      <div class="term"><span class="latince">Cornu: </span><span class="meaning">Boynuz</span></div>
+      <div class="term"><span class="latince">Corpus: </span><span class="meaning">Cisim, gövde, vücut</span></div>
+      <div class="term"><span class="latince">Corpusculum: </span><span class="meaning">Cisimcik</span></div>
+      <div class="term"><span class="latince">Cortex: </span><span class="meaning">Kabuk</span></div>
+      <div class="term"><span class="latince">Cranium: </span><span class="meaning">Kafatası</span></div>
+      <div class="term"><span class="latince">Crista: </span><span class="meaning">İbik tarzında kabarıntı, kenar</span></div>
+      <div class="term"><span class="latince">Crus: </span><span class="meaning">Bacak, incik</span></div>
+      <div class="term"><span class="latince">Cubiti: </span><span class="meaning">Dirsek</span></div>
+      <div class="term"><span class="latince">Discus: </span><span class="meaning">Disk, yuvarlak yassı plak</span></div>
+      <div class="term"><span class="latince">Dorsum: </span><span class="meaning">Sırt</span></div>
+      <div class="term"><span class="latince">Ductus: </span><span class="meaning">Kanal</span></div>
+      <div class="term"><span class="latince">Ductulus: </span><span class="meaning">Küçük kanal, borucuk</span></div>
+      <div class="term"><span class="latince">Eminentia: </span><span class="meaning">Yükseklik, tepe, kabartı</span></div>
+      <div class="term"><span class="latince">Excavatio: </span><span class="meaning">Çukur, boşluk, kovuk, oyuk</span></div>
+      <div class="term"><span class="latince">Extremitas: </span><span class="meaning">Taraf (kol, bacak gibi)</span></div>
+      <div class="term"><span class="latince">Facies: </span><span class="meaning">Yüz, surat</span></div>
+      <div class="term"><span class="latince">Fascia: </span><span class="meaning">Örtü, akzar, sargı, şerit</span></div>
+      <div class="term"><span class="latince">Fasciculus: </span><span class="meaning">Küçük demet, demetcik</span></div>
+      <div class="term"><span class="latince">Femur: </span><span class="meaning">Uyluk</span></div>
+      <div class="term"><span class="latince">Fibra: </span><span class="meaning">İplik, lif</span></div>
+      <div class="term"><span class="latince">Filum: </span><span class="meaning">İp, lif</span></div>
+      <div class="term"><span class="latince">Fissura: </span><span class="meaning">Yarık, çatlak</span></div>
+      <div class="term"><span class="latince">Flexura: </span><span class="meaning">Dirsek, dönemeç</span></div>
+      <div class="term"><span class="latince">Folium: </span><span class="meaning">Yaprak</span></div>
+      <div class="term"><span class="latince">Foramen: </span><span class="meaning">Delik</span></div>
+      <div class="term"><span class="latince">Fornix: </span><span class="meaning">Kubbe kemeri, çıkmaz</span></div>
+      <div class="term"><span class="latince">Fossa: </span><span class="meaning">Çukur, hendek, oval çukur</span></div>
+      <div class="term"><span class="latince">Fossula: </span><span class="meaning">Küçük çukurcuk</span></div>
+      <div class="term"><span class="latince">Fovea: </span><span class="meaning">Çukur, yuvarlak çukur</span></div>
+      <div class="term"><span class="latince">Foveola: </span><span class="meaning">Küçük çukurcuk</span></div>
+      <div class="term"><span class="latince">Frenulum: </span><span class="meaning">Gemcik, dizgincik</span></div>
+      <div class="term"><span class="latince">Fundus: </span><span class="meaning">Dip, taban</span></div>
+      <div class="term"><span class="latince">Funiculus: </span><span class="meaning">Kordon</span></div>
+      <div class="term"><span class="latince">Ganglion: </span><span class="meaning">Düğüm, sinir düğümü</span></div>
+      <div class="term"><span class="latince">Glandula: </span><span class="meaning">Bez, salgı bezi</span></div>
+      <div class="term"><span class="latince">Geniculum: </span><span class="meaning">Dizcik, köşecik, düğüm şeklinde</span></div>
+      <div class="term"><span class="latince">Glomus: </span><span class="meaning">Yumak</span></div>
+      <div class="term"><span class="latince">Glomerulus: </span><span class="meaning">Küçük yumak</span></div>
+      <div class="term"><span class="latince">Genu: </span><span class="meaning">Diz</span></div>
+      <div class="term"><span class="latince">Gyrus: </span><span class="meaning">Kıvrım</span></div>
+      <div class="term"><span class="latince">Hilus: </span><span class="meaning">Göbek, girek</span></div>
+      <div class="term"><span class="latince">Humor: </span><span class="meaning">Sıvı</span></div>
+      <div class="term"><span class="latince">Liquor: </span><span class="meaning">Sıvı, mayi</span></div>
+      <div class="term"><span class="latince">Impressio: </span><span class="meaning">İz, çöküntü</span></div>
+      <div class="term"><span class="latince">Incisura: </span><span class="meaning">Çentik, kertik</span></div>
+      <div class="term"><span class="latince">Infundibulum: </span><span class="meaning">Huni</span></div>
+      <div class="term"><span class="latince">Isthmus: </span><span class="meaning">Geçit, dar boğaz</span></div>
+      <div class="term"><span class="latince">Labium: </span><span class="meaning">Dudak</span></div>
+      <div class="term"><span class="latince">Lacuna: </span><span class="meaning">Boşluk, delik</span></div>
+      <div class="term"><span class="latince">Lamina: </span><span class="meaning">Levha, yaprak</span></div>
+      <div class="term"><span class="latince">Linea: </span><span class="meaning">Çizgi, hat</span></div>
+      <div class="term"><span class="latince">Latus: </span><span class="meaning">Geniş, enli</span></div>
+      <div class="term"><span class="latince">Lobus: </span><span class="meaning">Lob</span></div>
+      <div class="term"><span class="latince">Lobulus: </span><span class="meaning">Lobcuk</span></div>
+      <div class="term"><span class="latince">Ligamentum: </span><span class="meaning">Şerit, bağ</span></div>
+      <div class="term"><span class="latince">Meatus: </span><span class="meaning">Yol, geçit, kanal</span></div>
+      <div class="term"><span class="latince">Manus: </span><span class="meaning">El</span></div>
+      <div class="term"><span class="latince">Medulla: </span><span class="meaning">İlik, öz</span></div>
+      <div class="term"><span class="latince">Margo: </span><span class="meaning">Kenar, kıyı</span></div>
+      <div class="term"><span class="latince">Membrana: </span><span class="meaning">Zar</span></div>
+      <div class="term"><span class="latince">Membrum: </span><span class="meaning">Organ, taraf</span></div>
+      <div class="term"><span class="latince">Musculus: </span><span class="meaning">Kas</span></div>
+      <div class="term"><span class="latince">Nervus: </span><span class="meaning">Sinir</span></div>
+      <div class="term"><span class="latince">Nodus: </span><span class="meaning">Düğüm</span></div>
+      <div class="term"><span class="latince">Nodulus: </span><span class="meaning">Küçük düğüm</span></div>
+      <div class="term"><span class="latince">Nucleus: </span><span class="meaning">Çekirdek</span></div>
+      <div class="term"><span class="latince">Oris: </span><span class="meaning">Ağız</span></div>
+      <div class="term"><span class="latince">Os (ossis): </span><span class="meaning">Kemik</span></div>
+      <div class="term"><span class="latince">Organum: </span><span class="meaning">Organ</span></div>
+      <div class="term"><span class="latince">Ostium: </span><span class="meaning">Delik, ağız</span></div>
+      <div class="term"><span class="latince">Plica: </span><span class="meaning">Kıvrım, büklüm</span></div>
+      <div class="term"><span class="latince">Papilla: </span><span class="meaning">Meme başı şeklinde çıkıntı</span></div>
+      <div class="term"><span class="latince">Polus: </span><span class="meaning">Kutup</span></div>
+      <div class="term"><span class="latince">Portio: </span><span class="meaning">Parça, bölüm</span></div>
+      <div class="term"><span class="latince">Paries: </span><span class="meaning">Duvar</span></div>
+      <div class="term"><span class="latince">Porus: </span><span class="meaning">Yol, geçit, delik, açıklık</span></div>
+      <div class="term"><span class="latince">Pars: </span><span class="meaning">Bölüm, parça</span></div>
+      <div class="term"><span class="latince">Pelvis: </span><span class="meaning">Leğen, pelvis</span></div>
+      <div class="term"><span class="latince">Processus: </span><span class="meaning">Çıkıntı</span></div>
+      <div class="term"><span class="latince">Prominentia: </span><span class="meaning">Öne doğru çıkıntı</span></div>
+      <div class="term"><span class="latince">Pes: </span><span class="meaning">Ayak</span></div>
+      <div class="term"><span class="latince">Plexus: </span><span class="meaning">Örgü, ağ</span></div>
+      <div class="term"><span class="latince">Radix: </span><span class="meaning">Kök</span></div>
+      <div class="term"><span class="latince">Ramus: </span><span class="meaning">Dal, kol</span></div>
+      <div class="term"><span class="latince">Retinaculum: </span><span class="meaning">Tutucu bağ, kiriş yayıntısı</span></div>
+      <div class="term"><span class="latince">Raphe: </span><span class="meaning">Dikiş, ek yeri</span></div>
+      <div class="term"><span class="latince">Rima: </span><span class="meaning">Yarık, aralık</span></div>
+      <div class="term"><span class="latince">Recessus: </span><span class="meaning">Çukur, girinti</span></div>
+      <div class="term"><span class="latince">Regio: </span><span class="meaning">Bölge</span></div>
+      <div class="term"><span class="latince">Rete: </span><span class="meaning">Ağ</span></div>
+      <div class="term"><span class="latince">Rudimentum: </span><span class="meaning">Gelişmemiş yapı</span></div>
+      <div class="term"><span class="latince">Saccus: </span><span class="meaning">Kese, torba</span></div>
+      <div class="term"><span class="latince">Spina: </span><span class="meaning">Diken, sivri çıkıntı</span></div>
+      <div class="term"><span class="latince">Stratum: </span><span class="meaning">Tabaka, kat</span></div>
+      <div class="term"><span class="latince">Septum: </span><span class="meaning">Bölme</span></div>
+      <div class="term"><span class="latince">Stria: </span><span class="meaning">Çizgi, şerit</span></div>
+      <div class="term"><span class="latince">Sinus: </span><span class="meaning">Boşluk</span></div>
+      <div class="term"><span class="latince">Sulcus: </span><span class="meaning">Oluk</span></div>
+      <div class="term"><span class="latince">Situs: </span><span class="meaning">Bir organın vücutta normal duruş şekli</span></div>
+      <div class="term"><span class="latince">Spatium: </span><span class="meaning">Aralık</span></div>
+      <div class="term"><span class="latince">Synovia: </span><span class="meaning">Eklem boşluğundaki sıvı</span></div>
+      <div class="term"><span class="latince">Tela: </span><span class="meaning">Ağa benzeyen doku</span></div>
+      <div class="term"><span class="latince">Trigonum: </span><span class="meaning">Üçgen</span></div>
+      <div class="term"><span class="latince">Trochlea: </span><span class="meaning">Makara</span></div>
+      <div class="term"><span class="latince">Tendo: </span><span class="meaning">Kiriş</span></div>
+      <div class="term"><span class="latince">Truncus: </span><span class="meaning">Gövde, kök</span></div>
+      <div class="term"><span class="latince">Tenia: </span><span class="meaning">İnce şerit</span></div>
+      <div class="term"><span class="latince">Tuba: </span><span class="meaning">Boru</span></div>
+      <div class="term"><span class="latince">Tubulus: </span><span class="meaning">Borucuk</span></div>
+      <div class="term"><span class="latince">Tuber: </span><span class="meaning">Tümsek, yumru</span></div>
+      <div class="term"><span class="latince">Tuberculum: </span><span class="meaning">Tümsekcik</span></div>
+      <div class="term"><span class="latince">Trabecula: </span><span class="meaning">Bölmecik, direkcik</span></div>
+      <div class="term"><span class="latince">Tractus: </span><span class="meaning">Kordon, demet</span></div>
+      <div class="term"><span class="latince">Tunica: </span><span class="meaning">Tabaka</span></div>
+      <div class="term"><span class="latince">Uvula: </span><span class="meaning">Küçük dil</span></div>
+      <div class="term"><span class="latince">Vagina: </span><span class="meaning">Döl yolu, kılıf</span></div>
+      <div class="term"><span class="latince">Vertex: </span><span class="meaning">Tepe, zirve</span></div>
+      <div class="term"><span class="latince">Vesica: </span><span class="meaning">Torba, kese</span></div>
+      <div class="term"><span class="latince">Vesicula: </span><span class="meaning">Torbacık, kesecik</span></div>
+      <div class="term"><span class="latince">Valva: </span><span class="meaning">Kapak, kapı kanadı</span></div>
+      <div class="term"><span class="latince">Valvula: </span><span class="meaning">Kapakçık</span></div>
+      <div class="term"><span class="latince">Vestibulum: </span><span class="meaning">Girişteki genişlik, ön bölüm</span></div>
+      <div class="term"><span class="latince">Vas: </span><span class="meaning">Damar</span></div>
+      <div class="term"><span class="latince">Villus: </span><span class="meaning">Parmak şeklinde küçük çıkıntı</span></div>
+      <div class="term"><span class="latince">Viscera (viscus): </span><span class="meaning">İç organlar</span></div>
+      <div class="term"><span class="latince">Vena: </span><span class="meaning">Toplardamar</span></div>
+      <div class="term"><span class="latince">Zona: </span><span class="meaning">Bölge, kuşak</span></div>
+
+      <div class="term"><span class="latince">Caput: </span><span class="meaning">Baş</span></div>
+      <div class="term"><span class="latince">Truncus: </span><span class="meaning">Gövde</span></div>
+      <div class="term"><span class="latince">Membrum superius: </span><span class="meaning">Üst uzuv (kol)</span></div>
+      <div class="term"><span class="latince">Membrum inferius: </span><span class="meaning">Alt uzuv (bacak)</span></div>
+      <div class="term"><span class="latince">Sinciput: </span><span class="meaning">Başın ön kısmı</span></div>
+      <div class="term"><span class="latince">Tempora: </span><span class="meaning">Şakak</span></div>
+      <div class="term"><span class="latince">Auris: </span><span class="meaning">Kulak</span></div>
+      <div class="term"><span class="latince">Occiput: </span><span class="meaning">Başın arka kısmı</span></div>
+      <div class="term"><span class="latince">Facies: </span><span class="meaning">Yüz</span></div>
+      <div class="term"><span class="latince">Oculus: </span><span class="meaning">Göz</span></div>
+      <div class="term"><span class="latince">Nasus: </span><span class="meaning">Burun</span></div>
+      <div class="term"><span class="latince">Bucca: </span><span class="meaning">Yanak</span></div>
+      <div class="term"><span class="latince">Os: </span><span class="meaning">Ağız</span></div>
+      <div class="term"><span class="latince">Mentum: </span><span class="meaning">Çene</span></div>
+      <div class="term"><span class="latince">Collum (Cervix): </span><span class="meaning">Boyun</span></div>
+      <div class="term"><span class="latince">Thorax: </span><span class="meaning">Göğüs kafesi</span></div>
+      <div class="term"><span class="latince">Pectus: </span><span class="meaning">Göğüs</span></div>
+      <div class="term"><span class="latince">Abdomen: </span><span class="meaning">Karın</span></div>
+      <div class="term"><span class="latince">Pelvis: </span><span class="meaning">Leğen kemiği bölgesi</span></div>
+      <div class="term"><span class="latince">Perine: </span><span class="meaning">Perine bölgesi (anüs ve genital bölge arası)</span></div>
+      <div class="term"><span class="latince">Axilla: </span><span class="meaning">Kol altı</span></div>
+      <div class="term"><span class="latince">Brachium: </span><span class="meaning">Kolun üst kısmı</span></div>
+      <div class="term"><span class="latince">Cubitus: </span><span class="meaning">Dirsek</span></div>
+      <div class="term"><span class="latince">Antebrachium: </span><span class="meaning">Önkol</span></div>
+      <div class="term"><span class="latince">Manus: </span><span class="meaning">El</span></div>
+      <div class="term"><span class="latince">Dorsum manus: </span><span class="meaning">Elin sırtı</span></div>
+      <div class="term"><span class="latince">Palma (Vola): </span><span class="meaning">Avuç içi</span></div>
+      <div class="term"><span class="latince">Carpus: </span><span class="meaning">Bilek</span></div>
+      <div class="term"><span class="latince">Metacarpus: </span><span class="meaning">Elin bilekten sonraki kısmı</span></div>
+      <div class="term"><span class="latince">Digiti manus: </span><span class="meaning">El parmakları</span></div>
+      <div class="term"><span class="latince">Pollex: </span><span class="meaning">Baş parmak</span></div>
+      <div class="term"><span class="latince">Index: </span><span class="meaning">İşaret parmağı</span></div>
+      <div class="term"><span class="latince">Digitus medius: </span><span class="meaning">Orta parmak</span></div>
+      <div class="term"><span class="latince">Digitus anularis: </span><span class="meaning">Yüzük parmağı</span></div>
+      <div class="term"><span class="latince">Digitus minimus: </span><span class="meaning">Serçe parmak</span></div>
+      <div class="term"><span class="latince">Coxa: </span><span class="meaning">Kalça</span></div>
+      <div class="term"><span class="latince">Nates (Clunes): </span><span class="meaning">Kalçalar</span></div>
+      <div class="term"><span class="latince">Femur: </span><span class="meaning">Uyluk</span></div>
+      <div class="term"><span class="latince">Genu: </span><span class="meaning">Diz</span></div>
+      <div class="term"><span class="latince">Poples: </span><span class="meaning">Diz arkası</span></div>
+      <div class="term"><span class="latince">Crus: </span><span class="meaning">Bacak</span></div>
+      <div class="term"><span class="latince">Pes: </span><span class="meaning">Ayak</span></div>
+      <div class="term"><span class="latince">Dorsum pedis: </span><span class="meaning">Ayağın sırtı</span></div>
+      <div class="term"><span class="latince">Planta: </span><span class="meaning">Ayak tabanı</span></div>
+      <div class="term"><span class="latince">Tarsus: </span><span class="meaning">Ayak bileği</span></div>
+      <div class="term"><span class="latince">Metatarsus: </span><span class="meaning">Ayağın tarak kısmı</span></div>
+      <div class="term"><span class="latince">Digiti pedis: </span><span class="meaning">Ayak parmakları</span></div>
+      <div class="term"><span class="latince">Hallux: </span><span class="meaning">Baş parmak (ayak)</span></div>
+      <div class="term"><span class="latince">Digitus secundus: </span><span class="meaning">İkinci parmak (ayak)</span></div>
+      <div class="term"><span class="latince">Digitus tertius: </span><span class="meaning">Üçüncü parmak (ayak)</span></div>
+      <div class="term"><span class="latince">Digitus quartus: </span><span class="meaning">Dördüncü parmak (ayak)</span></div>
+      <div class="term"><span class="latince">Digitus quintus: </span><span class="meaning">Beşinci parmak (ayak)</span></div>
+
+      <div class="term"><span class="latince">Ventral vücut boşluğu: </span><span class="meaning">Karın boşluğu</span></div>
+      <div class="term"><span class="latince">Dorsal vücut boşluğu: </span><span class="meaning">Sırt boşluğu</span></div>
+      <div class="term"><span class="latince">Cavitas cranii: </span><span class="meaning">Kafatası boşluğu</span></div>
+      <div class="term"><span class="latince">Cavitas vertebralis: </span><span class="meaning">Omurga boşluğu</span></div>
+      <div class="term"><span class="latince">Plevra boşluğu: </span><span class="meaning">Göğüs boşluğu</span></div>
+      <div class="term"><span class="latince">Mediastinum superius: </span><span class="meaning">Üst mediastinum</span></div>
+      <div class="term"><span class="latince">Mediastinum inferius: </span><span class="meaning">Alt mediastinum</span></div>
+      <div class="term"><span class="latince">Mediastinum anterius: </span><span class="meaning">Ön mediastinum</span></div>
+      <div class="term"><span class="latince">Mediastinum medius: </span><span class="meaning">Orta mediastinum</span></div>
+      <div class="term"><span class="latince">Mediastinum posterius: </span><span class="meaning">Arka mediastinum</span></div>
+      <div class="term"><span class="latince">Linea mediana anterior: </span><span class="meaning">Ön orta çizgi</span></div>
+      <div class="term"><span class="latince">Linea parasternalis: </span><span class="meaning">Sternum kenar çizgisi</span></div>
+      <div class="term"><span class="latince">Linea mamillaris: </span><span class="meaning">Meme başı çizgisi</span></div>
+      <div class="term"><span class="latince">Linea medioclavicularis: </span><span class="meaning">Klavyula orta çizgisi</span></div>
+      <div class="term"><span class="latince">Linea axillaris anterior: </span><span class="meaning">Ön koltuk altı çizgisi</span></div>
+      <div class="term"><span class="latince">Linea axillaris media: </span><span class="meaning">Orta koltuk altı çizgisi</span></div>
+      <div class="term"><span class="latince">Linea axillaris posterior: </span><span class="meaning">Arka koltuk altı çizgisi</span></div>
+      <div class="term"><span class="latince">Linea scapularis: </span><span class="meaning">Skapula çizgisi</span></div>
+      <div class="term"><span class="latince">Linea paravertebralis: </span><span class="meaning">Omurga kenar çizgisi</span></div>
+      <div class="term"><span class="latince">Linea mediana posterior: </span><span class="meaning">Arka orta çizgi</span></div>
+      <div class="term"><span class="latince">Planum subcostale: </span><span class="meaning">Alt kaburga düzlemi</span></div>
+      <div class="term"><span class="latince">Planum transtuberculare: </span><span class="meaning">Tuberkül düzlemi</span></div>
+      <div class="term"><span class="latince">Planum medioclaviculare: </span><span class="meaning">Orta klavikula düzlemi</span></div>
+      <div class="term"><span class="latince">Regio hypochondriaca sinistra: </span><span class="meaning">Sol kaburga altı bölgesi</span></div>
+      <div class="term"><span class="latince">Regio epigastrica: </span><span class="meaning">Üst mide bölgesi</span></div>
+      <div class="term"><span class="latince">Regio hypochondriaca dextra: </span><span class="meaning">Sağ kaburga altı bölgesi</span></div>
+      <div class="term"><span class="latince">Regio lumbalis sinistra: </span><span class="meaning">Sol bel bölgesi</span></div>
+      <div class="term"><span class="latince">Regio umbilicalis: </span><span class="meaning">Göbek bölgesi</span></div>
+      <div class="term"><span class="latince">Regio lumbalis dextra: </span><span class="meaning">Sağ bel bölgesi</span></div>
+      <div class="term"><span class="latince">Regio inguinalis sinistra: </span><span class="meaning">Sol kasık bölgesi</span></div>
+      <div class="term"><span class="latince">Regio hypogastrica: </span><span class="meaning">Alt karın bölgesi</span></div>
+      <div class="term"><span class="latince">Regio inguinalis dextra: </span><span class="meaning">Sağ kasık bölgesi</span></div>
+      <div class="term"><span class="latince">Planum frontale: </span><span class="meaning">Frontal düzlem</span></div>
+      <div class="term"><span class="latince">Planum transversum: </span><span class="meaning">Transvers düzlem</span></div>
+      <div class="term"><span class="latince">Planum sagittale: </span><span class="meaning">Sagittal düzlem</span></div>
+      <div class="term"><span class="latince">Planum medianum: </span><span class="meaning">Median düzlem</span></div>
+      <div class="term"><span class="latince">Axis verticalis: </span><span class="meaning">Dikey eksen</span></div>
+      <div class="term"><span class="latince">Axis sagittalis: </span><span class="meaning">Sagittal eksen</span></div>
+      <div class="term"><span class="latince">Axis transversalis: </span><span class="meaning">Transvers eksen</span></div>
+      <div class="term"><span class="latince">Flexion: </span><span class="meaning">Açının küçülmesi, bükülme</span></div>
+      <div class="term"><span class="latince">Extension: </span><span class="meaning">Açının büyümesi, gerilme</span></div>
+      <div class="term"><span class="latince">Abduction: </span><span class="meaning">Orta hattan uzaklaşma</span></div>
+      <div class="term"><span class="latince">Adduction: </span><span class="meaning">Orta hatta yaklaşma</span></div>
+      <div class="term"><span class="latince">Rotation: </span><span class="meaning">Dönme</span></div>
+      <div class="term"><span class="latince">Pronation: </span><span class="meaning">İçe dönme</span></div>
+      <div class="term"><span class="latince">Supination: </span><span class="meaning">Dışa dönme</span></div>
+      <div class="term"><span class="latince">Circumduction: </span><span class="meaning">360 derece dönme</span></div>
+      <div class="term"><span class="latince">Opposition: </span><span class="meaning">Baş parmağın diğer parmaklara yaklaşması</span></div>
+      <div class="term"><span class="latince">Reposition: </span><span class="meaning">Baş parmağın diğer parmaklardan uzaklaşması</span></div>
+      <div class="term"><span class="latince">Inversion: </span><span class="meaning">Ayak tabanının içe bakması</span></div>
+      <div class="term"><span class="latince">Eversion: </span><span class="meaning">Ayak tabanının dışa bakması</span></div>
+      <div class="term"><span class="latince">Retrusion: </span><span class="meaning">Çenenin arkaya kayması</span></div>
+      <div class="term"><span class="latince">Protrusion: </span><span class="meaning">Çenenin öne kayması</span></div>
+      <div class="term"><span class="latince">Elevation: </span><span class="meaning">Omuzların yukarı kalkması</span></div>
+      <div class="term"><span class="latince">Depression: </span><span class="meaning">Omuzların aşağıya inmesi</span></div>
+      <div class="term"><span class="latince">Inspeksiyon: </span><span class="meaning">Gözle bakılarak hastalık bulgularının tespit edilmesi</span></div>
+      <div class="term"><span class="latince">Palpasyon: </span><span class="meaning">Hastanın vücuduna hafifçe basarak bilgi edinme</span></div>
+      <div class="term"><span class="latince">Perküsyon: </span><span class="meaning">Kısa ve net vuruşlarla ses dinleme</span></div>
+      <div class="term"><span class="latince">Oskültasyon: </span><span class="meaning">Vücudun ürettiği sesleri dinleme</span></div>
+      <div class="term"><span class="latince">Anterior: </span><span class="meaning">Ön, önde bulunan</span></div>
+      <div class="term"><span class="latince">Posterior: </span><span class="meaning">Arka, geride bulunan</span></div>
+      <div class="term"><span class="latince">Medianus: </span><span class="meaning">Ortada bulunan</span></div>
+      <div class="term"><span class="latince">İntermedius: </span><span class="meaning">İki şeyin arasında ortasında bulunan</span></div>
+      <div class="term"><span class="latince">Medialis: </span><span class="meaning">İç tarafla ilgili olan</span></div>
+      <div class="term"><span class="latince">Lateralis: </span><span class="meaning">Dış tarafta olan dış tarafla ilgili</span></div>
+      <div class="term"><span class="latince">Sinister: </span><span class="meaning">Sol tarafta bulunan</span></div>
+      <div class="term"><span class="latince">Dexter: </span><span class="meaning">Sağ tarafta bulunan</span></div>
+      <div class="term"><span class="latince">Proximalis: </span><span class="meaning">Vücut merkezine yakın olan</span></div>
+      <div class="term"><span class="latince">Distalis: </span><span class="meaning">Gövde merkezinden daha uzakta bulunan</span></div>
+      <div class="term"><span class="latince">Cranialis: </span><span class="meaning">Baş tarafında olan</span></div>
+      <div class="term"><span class="latince">Caudalis: </span><span class="meaning">Kuyruk tarafında olan</span></div>
+      <div class="term"><span class="latince">Superior: </span><span class="meaning">Daha üstte yukarıda olan</span></div>
+      <div class="term"><span class="latince">Inferior: </span><span class="meaning">Daha altta aşağıda olan</span></div>
+      <div class="term"><span class="latince">Ventralis: </span><span class="meaning">Karın ile ilgili karın tarafında olan</span></div>
+      <div class="term"><span class="latince">Dorsalis: </span><span class="meaning">Sırt tarafı ile ilgili olan</span></div>
+      <div class="term"><span class="latince">Externus: </span><span class="meaning">Dış tarafta olan dış tarafla ilgili</span></div>
+      <div class="term"><span class="latince">Internus: </span><span class="meaning">İç, iç tarafta olan</span></div>
+      <div class="term"><span class="latince">Extensor: </span><span class="meaning">Açıcı</span></div>
+      <div class="term"><span class="latince">Flexor: </span><span class="meaning">Bükücü</span></div>
+      <div class="term"><span class="latince">Superficialis: </span><span class="meaning">Yüzeysel, sathi olan</span></div>
+      <div class="term"><span class="latince">Profundus: </span><span class="meaning">Derin olan</span></div>
+      <div class="term"><span class="latince">Axialis: </span><span class="meaning">Vücudun uzun ekseni boyunca uzanan</span></div>
+      <div class="term"><span class="latince">Centralis: </span><span class="meaning">Merkezde olan</span></div>
+      <div class="term"><span class="latince">Basalis: </span><span class="meaning">Taban, kaide ile ilgili olan</span></div>
+      <div class="term"><span class="latince">Frontalis: </span><span class="meaning">Alın ile ilgili olan</span></div>
+      <div class="term"><span class="latince">Occipitalis: </span><span class="meaning">Arka kafa ile ilgili olan</span></div>
+      <div class="term"><span class="latince">Horizontalis: </span><span class="meaning">Ufki; yatay olan</span></div>
+      <div class="term"><span class="latince">Longitudinalis: </span><span class="meaning">Uzunlamasına olan</span></div>
+      <div class="term"><span class="latince">Sagittalis: </span><span class="meaning">Ok (ön-arka) istikametinde olan</span></div>
+      <div class="term"><span class="latince">Transversalis: </span><span class="meaning">Enine olan</span></div>
+      <!-- TERMS END -->
+    </div>
+
+    <div class="footer">© 2025</div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const termsList = document.getElementById('terms-list');
+      const btnToggleAll = document.getElementById('btn-toggle-all');
+      const btnShuffle = document.getElementById('btn-shuffle');
+
+      let allTurkishVisible = false;
+
+      function setAll(toTurkish) {
+        const terms = termsList.querySelectorAll('.term');
+        terms.forEach(term => {
+          const latince = term.querySelector('.latince');
+          const meaning = term.querySelector('.meaning');
+          if (toTurkish) {
+            latince.style.display = 'none';
+            meaning.style.display = 'inline';
+          } else {
+            latince.style.display = 'inline';
+            meaning.style.display = 'none';
+          }
+        });
+        allTurkishVisible = toTurkish;
+        btnToggleAll.setAttribute('aria-pressed', String(toTurkish));
+        btnToggleAll.textContent = toTurkish ? 'Tüm Latinceleri Göster' : 'Tüm Türkçeleri Göster';
+      }
+
+      // Delegated click for each term (faster on iOS)
+      termsList.addEventListener('click', function (e) {
+        const row = e.target.closest('.term');
+        if (!row) return;
+        const lat = row.querySelector('.latince');
+        const tr = row.querySelector('.meaning');
+        const isLatHidden = getComputedStyle(lat).display === 'none';
+        if (isLatHidden) {
+          // show Latin
+          lat.style.display = 'inline';
+          tr.style.display = 'none';
+        } else {
+          // show Turkish
+          lat.style.display = 'none';
+          tr.style.display = 'inline';
+        }
+      }, { passive: true });
+
+      btnToggleAll.addEventListener('click', function () {
+        setAll(!allTurkishVisible);
+      });
+
+      btnShuffle.addEventListener('click', function () {
+        const items = Array.from(termsList.querySelectorAll('.term'));
+        // Fisher-Yates
+        for (let i = items.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [items[i], items[j]] = [items[j], items[i]];
+        }
+        items.forEach(el => termsList.appendChild(el));
+      });
+
+      // Ensure initial state is Latin visible (for iOS first load)
+      setAll(false);
+    });
+  </script>
+</body>
+</html>
